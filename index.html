@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1227,94 +1226,58 @@ function openProject(projectName) {
     photoGrid.innerHTML = "";
 
     project.photos.forEach(function(photo) {
-
         const photoItem = document.createElement("div");
         photoItem.className = "photo-item";
-
         const img = document.createElement("img");
         img.src = photo.url;
         img.alt = photo.caption;
         img.loading = "lazy";
-
         const caption = document.createElement("p");
         caption.textContent = photo.caption;
-
         photoItem.appendChild(img);
         photoItem.appendChild(caption);
-
         photoGrid.appendChild(photoItem);
 
     });
-
     document.getElementById("photoModal").style.display = "block";
     document.body.style.overflow = "hidden";
 }
-
-
-/* CLOSE PROJECT POPUP */
-
 function closeProject() {
     document.getElementById("photoModal").style.display = "none";
     document.body.style.overflow = "auto";
 }
-
-
-/* CLOSE POPUP WHEN CLICKING OUTSIDE */
-
 window.onclick = function(event) {
-
     const modal = document.getElementById("photoModal");
-
     if (event.target === modal) {
         closeProject();
     }
 };
-
-
-/* CLOSE POPUP USING ESCAPE KEY */
-
 document.addEventListener("keydown", function(event) {
-
     if (event.key === "Escape") {
         closeProject();
     }
 });
 
-
 /* FAQ ACCORDION */
-
 const faqQuestions = document.querySelectorAll(".faq-question");
-
 faqQuestions.forEach(function(question) {
-
     question.addEventListener("click", function() {
-
         const currentItem = this.parentElement;
-
         document.querySelectorAll(".faq-item").forEach(function(item) {
-
             if (item !== currentItem) {
                 item.classList.remove("active");
             }
         });
-
         currentItem.classList.toggle("active");
-
     });
 });
-
-
 /* CONTACT FORM */
-
 function sendMessage(event) {
-
     event.preventDefault();
-
     const name = document.getElementById("name").value;
     const email = document.getElementById("email").value;
     const subject = document.getElementById("subject").value;
     const message = document.getElementById("message").value;
-
     const mailBody =
         "Name: " + name +
         "\nEmail: " + email +
@@ -1327,9 +1290,7 @@ function sendMessage(event) {
 
     window.location.href = mailLink;
 }
-
 </script>
-
 </body>
 </html>
-```
+
